@@ -1,16 +1,18 @@
-namespace AWE.DesktopApp;
-
+using System;
+using System.Windows.Forms;
+using AWE.BLL.Services;
+using AWE.Tests.TestData.FakeRepositories; // Use fakes from AWE.Tests
+using AWE.DesktopApp;
 static class Program
 {
-    /// <summary>
-    ///  The main entry point for the application.
-    /// </summary>
     [STAThread]
     static void Main()
     {
-        // To customize application configuration such as set high DPI settings or default font,
-        // see https://aka.ms/applicationconfiguration.
         ApplicationConfiguration.Initialize();
-        Application.Run(new Form1());
-    }    
+
+        var userRepo = new FakeUserRepository();
+        var authService = new AuthService(userRepo);
+
+        Application.Run(new LoginForm(authService));
+    }
 }

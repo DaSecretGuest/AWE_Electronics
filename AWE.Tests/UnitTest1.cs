@@ -1,10 +1,19 @@
-﻿namespace AWE.Tests;
+﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
 
-public class UnitTest1
+namespace AWE.Tests
 {
-    [Fact]
-    public void Test1()
+    [TestClass]
+    public class UnitTest1
     {
+        [TestMethod]
+        public void Test1()
+        {
+            // Arrange
 
+            // Act
+
+            // Assert
+            Assert.IsTrue(true); // example
+        }
     }
 }

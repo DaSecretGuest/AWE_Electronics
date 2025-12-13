@@ -1,4 +1,4 @@
-using AWE.DAL.Repositories.Interfaces;
+﻿using AWE.DAL.Repositories.Interfaces;
 using AWE.Domain.Entities;
 using System.Collections.Generic;
 using System.Linq;
@@ -9,6 +9,17 @@ namespace AWE.Tests.TestData.FakeRepositories
     public class FakeUserRepository : IUserRepository
     {
         private readonly List<User> _users = new();
+
+        public FakeUserRepository()
+        {
+            // ✅ Add a default fake user for login
+            _users.Add(new User
+            {
+                UserId = 1,
+                Username = "admin",
+                PasswordHash = Hash("123") // Password is "123"
+            });
+        }
 
         public Task AddAsync(User user)
         {
@@ -50,6 +61,14 @@ namespace AWE.Tests.TestData.FakeRepositories
                 // Update other properties if needed
             }
             return Task.CompletedTask;
+        }
+
+        // Simple SHA256 hash for passwords
+        private static string Hash(string input)
+        {
+            using var sha = System.Security.Cryptography.SHA256.Create();
+            var bytes = sha.ComputeHash(System.Text.Encoding.UTF8.GetBytes(input));
+            return System.Convert.ToBase64String(bytes);
         }
     }
 }

@@ -3,6 +3,7 @@
   <ItemGroup>
     <ProjectReference Include="..\AWE.BLL\AWE.BLL.csproj" />
     <ProjectReference Include="..\AWE.Domain\AWE.Domain.csproj" />
+    <ProjectReference Include="..\AWE.Tests\AWE.Tests.csproj" />
   </ItemGroup>
 
   <PropertyGroup>
